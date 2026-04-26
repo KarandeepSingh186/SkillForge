@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   SkillForge Design System — Dark Glassmorphism Theme
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* Dark theme (default) */
+    --background: 240 10% 4%;          /* #0a0a0f */
+    --foreground: 214 32% 91%;         /* #e2e8f0 */
+    --card: 240 12% 9%;                /* #12121a */
+    --card-foreground: 214 32% 91%;
+    --popover: 240 12% 9%;
+    --popover-foreground: 214 32% 91%;
+    --primary: 253 86% 70%;            /* #6c63ff */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 8% 15%;
+    --secondary-foreground: 214 32% 91%;
+    --muted: 240 8% 15%;
+    --muted-foreground: 215 16% 47%;   /* #64748b */
+    --accent: 194 100% 50%;            /* #00d4ff */
+    --accent-foreground: 240 10% 4%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 8% 20%;              /* #2a2a3d */
+    --input: 240 8% 20%;
+    --ring: 253 86% 70%;
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 240 12% 7%;
+    --sidebar-foreground: 214 32% 91%;
+    --sidebar-primary: 253 86% 70%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 8% 15%;
+    --sidebar-accent-foreground: 214 32% 91%;
+    --sidebar-border: 240 8% 15%;
+    --sidebar-ring: 253 86% 70%;
+
+    /* Charts */
+    --chart-1: 253 86% 70%;
+    --chart-2: 194 100% 50%;
+    --chart-3: 160 84% 39%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 0 84% 60%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-color: #0a0a0f;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 20% -20%, rgba(108, 99, 255, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(0, 212, 255, 0.05) 0%, transparent 60%);
+    background-attachment: fixed;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #0a0a0f; }
+  ::-webkit-scrollbar-thumb { background: #2a2a3d; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #6c63ff; }
+
+  /* Selection */
+  ::selection { background: rgba(108, 99, 255, 0.3); color: #e2e8f0; }
+}
+
+@layer components {
+  /* ── Glassmorphism Card ── */
+  .glass-card {
+    @apply relative overflow-hidden rounded-xl border;
+    background: linear-gradient(135deg, rgba(26, 26, 40, 0.9) 0%, rgba(18, 18, 26, 0.95) 100%);
+    border-color: rgba(42, 42, 61, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: box-shadow 0.3s ease, transform 0.2s ease, border-color 0.3s ease;
+  }
+
+  .glass-card:hover {
+    box-shadow:
+      0 16px 48px rgba(0, 0, 0, 0.5),
+      0 0 0 1px rgba(108, 99, 255, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    border-color: rgba(108, 99, 255, 0.25);
+  }
+
+  .glass-card::before {
+    content: '';
+    @apply absolute inset-0 rounded-xl pointer-events-none;
+    background: linear-gradient(135deg, rgba(108, 99, 255, 0.04) 0%, transparent 50%);
+  }
+
+  /* ── Gradient border button ── */
+  .btn-primary {
+    @apply relative inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-medium text-sm text-white
+           transition-all duration-200 active:scale-[0.97];
+    background: linear-gradient(135deg, #6c63ff 0%, #8b5cf6 100%);
+    box-shadow: 0 4px 15px rgba(108, 99, 255, 0.35);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 6px 25px rgba(108, 99, 255, 0.55);
+    transform: translateY(-1px);
+  }
+
+  .btn-accent {
+    @apply relative inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-medium text-sm
+           transition-all duration-200 active:scale-[0.97];
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.15) 0%, rgba(108, 99, 255, 0.15) 100%);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    color: #00d4ff;
+  }
+  .btn-accent:hover {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.25) 0%, rgba(108, 99, 255, 0.25) 100%);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+  }
+
+  /* ── Glow badge ── */
+  .badge-skill {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium
+           border transition-colors;
+    background: rgba(108, 99, 255, 0.12);
+    border-color: rgba(108, 99, 255, 0.3);
+    color: #a78bfa;
+  }
+
+  /* ── Progress bar ── */
+  .progress-forge {
+    @apply h-1.5 rounded-full overflow-hidden bg-white/5;
+  }
+  .progress-forge-fill {
+    @apply h-full rounded-full transition-all duration-700 ease-out;
+    background: linear-gradient(90deg, #6c63ff 0%, #00d4ff 100%);
+    box-shadow: 0 0 8px rgba(108, 99, 255, 0.5);
+  }
+
+  /* ── Nav item ── */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium
+           text-slate-400 transition-all duration-150 cursor-pointer;
+  }
+  .nav-item:hover {
+    @apply text-white;
+    background: rgba(108, 99, 255, 0.1);
+  }
+  .nav-item.active {
+    @apply text-white;
+    background: linear-gradient(135deg, rgba(108, 99, 255, 0.2) 0%, rgba(108, 99, 255, 0.1) 100%);
+    border-left: 2px solid #6c63ff;
+    box-shadow: 0 0 20px rgba(108, 99, 255, 0.1);
+  }
+
+  /* ── Input ── */
+  .input-forge {
+    @apply w-full px-4 py-2.5 rounded-lg text-sm text-white placeholder:text-slate-500
+           border transition-all duration-200 outline-none;
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(42, 42, 61, 0.8);
+  }
+  .input-forge:focus {
+    border-color: rgba(108, 99, 255, 0.5);
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  /* ── Shimmer skeleton ── */
+  .skeleton {
+    @apply rounded-lg;
+    background: linear-gradient(
+      90deg,
+      rgba(255,255,255,0.03) 25%,
+      rgba(255,255,255,0.08) 50%,
+      rgba(255,255,255,0.03) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.8s linear infinite;
+  }
+
+  /* ── Status badges ── */
+  .status-pending  { @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-500/10 text-yellow-400 border border-yellow-500/20; }
+  .status-approved { @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20; }
+  .status-rejected { @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-500/10 text-red-400 border border-red-500/20; }
+
+  /* ── Stat card accent lines ── */
+  .stat-card-primary { border-top: 2px solid #6c63ff; }
+  .stat-card-accent  { border-top: 2px solid #00d4ff; }
+  .stat-card-success { border-top: 2px solid #10b981; }
+  .stat-card-warning { border-top: 2px solid #f59e0b; }
+}
+
+/* ── Custom video player chrome ── */
+video::-webkit-media-controls {
+  background: rgba(10, 10, 15, 0.9);
+}
